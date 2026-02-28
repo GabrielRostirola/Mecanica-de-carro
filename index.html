@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🚗 Mecânica de Carro</title>
+<title>Mecânica de Carro</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a26;--border:#2a2a3a;--accent:#e8a020;--accent2:#ff6b35;--text:#e8e8f0;--text-muted:#7a7a9a;--green:#2ecc71;--red:#e74c3c;--blue:#3498db;}
@@ -127,7 +128,7 @@
 <div id="loadingOverlay"><div class="loading-spinner"></div><div class="loading-text">Conectando...</div></div>
 <div id="loginScreen" style="display:none;">
   <div class="login-box">
-    <div class="login-logo"><div class="icon">🔧</div><h1>Mecânica<br>de Carro</h1><p>SISTEMA DE GESTÃO</p></div>
+    <div class="login-logo"><div class="icon">⚙️</div><h1>Mecânica<br>de Carro</h1><p>SISTEMA DE GESTÃO</p></div>
     <div class="form-group"><label>Usuário</label><input type="text" id="loginUser" placeholder="Digite seu usuário" onkeydown="if(event.key==='Enter')doLogin()"></div>
     <div class="form-group"><label>Senha</label><input type="password" id="loginPass" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter')doLogin()"></div>
     <button class="btn-login" onclick="doLogin()">ENTRAR</button>
@@ -136,7 +137,7 @@
 </div>
 <div id="app">
   <div class="topbar">
-    <div class="topbar-logo">⚙️ <span>MECÂNICA</span> DE CARRO</div>
+    <div class="topbar-logo"><span>MECÂNICA</span> DE CARRO</div>
     <nav class="nav-tabs">
       <button class="nav-tab active" onclick="showPage('dashboard',this)">📊 Dashboard</button>
       <button class="nav-tab" onclick="showPage('clientes',this)">👤 Clientes</button>
