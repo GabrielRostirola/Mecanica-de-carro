@@ -395,7 +395,6 @@
     const ro = document.getElementById('relOrdem');
     if (ro && ro.value) previewNota();
   }
-
   onValue(ref(db,'clientes'),  s=>{ window.data.clientes =objToArr(s.val()); ready.clientes =true; checkReady(); renderAll(); });
   onValue(ref(db,'servicos'),  s=>{ window.data.servicos =objToArr(s.val()); ready.servicos =true; checkReady(); renderAll(); });
   onValue(ref(db,'pagamentos'),s=>{ window.data.pagamentos=objToArr(s.val()); ready.pagamentos=true; checkReady(); renderAll(); });
@@ -408,7 +407,6 @@
   function fmt(n){ return 'R$ '+Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
   function today(){ return new Date().toISOString().split('T')[0]; }
 
-  // LOGIN
   function doLogin(){
     if(document.getElementById('loginUser').value.trim()==='teste'&&document.getElementById('loginPass').value==='1234'){
       document.getElementById('loginScreen').style.display='none';
@@ -444,7 +442,6 @@
     renderGastos(); renderGastoCards(); renderGastoFiltros();
   }
 
-  // SELECTS
   function refreshSelects(){
     ['srvCliente','srvFiltro','osCliente','osFiltroCliente','pagCliente','relCliente'].forEach(sid=>{
       const sel=document.getElementById(sid); if(!sel)return;
@@ -479,7 +476,6 @@
   function onPagClienteChange(){ fillOrdemSelect('pagOrdem',document.getElementById('pagCliente').value,false); document.getElementById('pagamentoArea').innerHTML=''; }
   function onRelClienteChange(){ fillOrdemSelect('relOrdem',document.getElementById('relCliente').value,false); document.getElementById('notaPreview').innerHTML=''; }
 
-  // DASHBOARD
   function populateDashMesSel(){
     const sel=document.getElementById('dashMesSel'); if(!sel)return;
     const curr=sel.value; sel.innerHTML='';
@@ -547,14 +543,14 @@
     }).join(''):'<div class="empty-state"><p>Nenhuma conta em aberto 🎉</p></div>';
   }
 
-  // CARROS FORM
   let novoCarros=[{id:uid(),modelo:'',placa:'',ano:''}];
   function renderNovoCarros(){
     document.getElementById('novoCliCarros').innerHTML=novoCarros.map((car,i)=>`
-      <div style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin-bottom:8px;align-items:end">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;margin-bottom:8px;align-items:end">
         <div class="field"><label>Modelo</label><input value="${car.modelo}" oninput="novoCarros[${i}].modelo=this.value" placeholder="Honda Civic 2020"></div>
         <div class="field"><label>Placa</label><input value="${car.placa}" oninput="novoCarros[${i}].placa=this.value.toUpperCase();this.value=this.value.toUpperCase()" placeholder="ABC-1234"></div>
         <div class="field"><label>Ano</label><input value="${car.ano}" oninput="novoCarros[${i}].ano=this.value" placeholder="2022"></div>
+        <div class="field"><label>KM Atual</label><input value="${car.km||''}" oninput="novoCarros[${i}].km=this.value" placeholder="Ex: 85000"></div>
         <button class="btn btn-danger btn-sm" onclick="removeCarroNovo(${i})" style="height:38px" ${novoCarros.length===1?'disabled':''}>✕</button>
       </div>`).join('');
   }
@@ -562,7 +558,6 @@
   function removeCarroNovo(i){if(novoCarros.length>1){novoCarros.splice(i,1);renderNovoCarros();}}
   renderNovoCarros();
 
-  // CLIENTES
   function addCliente(){
     const nome=document.getElementById('cliNome').value.trim();
     if(!nome){alert('Preencha o nome!');return;}
@@ -590,7 +585,7 @@
         </div>
         <div style="margin-top:12px">
           <div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px">🚗 Carros (${carros.length})</div>
-          ${carros.map(car=>`<div class="carro-item"><div style="display:flex;align-items:center;gap:10px"><span class="cc-plate">${car.placa}</span><span style="font-size:13px">${car.modelo}${car.ano?' · '+car.ano:''}</span></div></div>`).join('')}
+          ${carros.map(car=>`<div class="carro-item"><div style="display:flex;align-items:center;gap:10px"><span class="cc-plate">${car.placa}</span><span style="font-size:13px">${car.modelo}${car.ano?' · '+car.ano:''}${car.km?' · <span style="color:var(--text-muted);font-size:12px">'+(Number(car.km)||0).toLocaleString('pt-BR')+' km</span>':'' }</span></div></div>`).join('')}
         </div>
         <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-secondary btn-sm" onclick="editCliente('${c.id}')">✏️ Editar</button>
@@ -613,10 +608,11 @@
   }
   function renderEditCarros(){
     document.getElementById('editCliCarros').innerHTML=editCarros.map((car,i)=>`
-      <div style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin-bottom:8px;align-items:end">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;margin-bottom:8px;align-items:end">
         <div class="field"><label>Modelo</label><input value="${car.modelo}" oninput="editCarros[${i}].modelo=this.value" placeholder="Honda Civic 2020"></div>
         <div class="field"><label>Placa</label><input value="${car.placa}" oninput="editCarros[${i}].placa=this.value.toUpperCase();this.value=this.value.toUpperCase()" placeholder="ABC-1234"></div>
         <div class="field"><label>Ano</label><input value="${car.ano||''}" oninput="editCarros[${i}].ano=this.value" placeholder="2022"></div>
+        <div class="field"><label>KM Atual</label><input value="${car.km||''}" oninput="editCarros[${i}].km=this.value" placeholder="Ex: 85000"></div>
         <button class="btn btn-danger btn-sm" onclick="removeCarroEdit(${i})" style="height:38px" ${editCarros.length===1?'disabled':''}>✕</button>
       </div>`).join('');
   }
@@ -638,7 +634,6 @@
     fbDeleteCliente(id);
   }
 
-  // ORDENS
   function getNextNum(){ return data.ordens.length?Math.max(...data.ordens.map(o=>o.num||0))+1:1; }
   function addOrdem(){
     const cliId=document.getElementById('osCliente').value;
@@ -692,7 +687,6 @@
     fbDeletePagamento(id); fbDeleteOrdem(id);
   }
 
-  // SERVICOS
   function addServico(){
     const cliId=document.getElementById('srvCliente').value;
     const ordemId=document.getElementById('srvOrdem').value;
@@ -742,7 +736,6 @@
   }
   function delServico(id){if(!confirm('Excluir serviço?'))return; fbDeleteServico(id);}
 
-  // PAGAMENTOS
   function renderPagamento(){
     const ordemId=document.getElementById('pagOrdem').value;
     const area=document.getElementById('pagamentoArea');
@@ -801,7 +794,6 @@
     fbSavePagamento(pag);
   }
 
-  // GASTOS
   function addGasto(){
     const desc=document.getElementById('gastoDesc').value.trim();
     const valor=Number(document.getElementById('gastoValor').value);
@@ -834,7 +826,6 @@
   }
   function delGasto(id){if(!confirm('Excluir gasto?'))return; fbDeleteGasto(id);}
 
-  // RELATORIOS
   function previewNota(){
     const ordemId=document.getElementById('relOrdem').value;
     if(!ordemId){document.getElementById('notaPreview').innerHTML='';return;}
@@ -857,7 +848,7 @@
         <div class="receipt-info">
           <div><strong>Nome:</strong> ${c?.nome||'—'}</div><div><strong>Telefone:</strong> ${c?.tel||'—'}</div>
           <div><strong>Carro:</strong> ${car?.modelo||'—'}</div><div><strong>Placa:</strong> ${car?.placa||'—'}</div>
-          <div><strong>Ano:</strong> ${car?.ano||'—'}</div><div><strong>OS:</strong> #${o?.num||'?'} — ${o?.desc||'—'}</div>
+          <div><strong>Ano:</strong> ${car?.ano||'—'}</div><div><strong>KM:</strong> ${car?.km?(Number(car.km)||0).toLocaleString('pt-BR')+' km':'—'}</div><div><strong>OS:</strong> #${o?.num||'?'} — ${o?.desc||'—'}</div>
         </div>
       </div>
       <div style="font-size:13px;color:#555;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Serviços Realizados</div>
@@ -892,4 +883,3 @@
 </script>
 </body>
 </html>
-
